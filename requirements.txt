@@ -1,0 +1,5 @@
+pandas
+numpy
+matplotlib
+iso3166
+requests
