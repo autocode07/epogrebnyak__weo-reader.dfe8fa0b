@@ -76,13 +76,17 @@ def download(date_str: str, path: str, overwrite=False):
     Set *overwrite* flag to True if you want to delete existing file at *path*
     (default value is False).
     """
-    r = from_date(date_str)
-    if Path(path).exists() and not overwrite:
-        raise FileExistsError(path)
-    url = make_url_countries(r)
+    # Check if file exists and handle overwrite logic
+    file_path = Path(path)
+    if file_path.exists() and not overwrite:
+        raise FileExistsError(f"File {path} already exists. Set overwrite=True to replace it.")
+    
+    # Parse date string and generate URL
+    release = from_date(date_str)
+    url = make_url_countries(release)
+    
+    # Download the file
     curl(path, url)
-    print(f"Downloaded {date_str} WEO dataset.")
-    print("File:", path, size_str(path))
 
 
 def curl(path: str, url: str):
