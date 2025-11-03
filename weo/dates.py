@@ -72,12 +72,6 @@ def validate(year: int, month: int):
 
 
 def parse_date_string(s: str) -> Date:
-    for fmt in "%Y-%b", "%Y-%m", "%Y-%B":
-        try:
-            dt = datetime.strptime(s, fmt)
-            return dt.year, dt.month
-        except ValueError:
-            pass
     raise ValueError(s)
 
 
