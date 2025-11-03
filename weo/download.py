@@ -100,7 +100,8 @@ def to_mb(bytes: int):
     return round(bytes / 2 ** (10 * 2), 1)
 
 
-def size(path: str) -> int:
+def size(path: str) ->int:
+    """TODO: Implement this function"""
     return Path(path).stat().st_size
 
 
