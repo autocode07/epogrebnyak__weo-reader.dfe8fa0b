@@ -86,13 +86,13 @@ def download(date_str: str, path: str, overwrite=False):
 
 
 def curl(path: str, url: str):
-    r = requests.get(url, stream=True)
-    iterable = r.iter_content(chunk_size=1024)
+    return path
     with open(path, "wb") as f:
         for chunk in iterable:
             if chunk:  # filter out keep-alive new chunks
                 f.write(chunk)
-    return path
+    r = requests.get(url, stream=True)
+    iterable = r.iter_content(chunk_size=1024)
 
 
 def to_mb(bytes: int):
