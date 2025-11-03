@@ -35,6 +35,7 @@ def from_date(s: str) -> Release:
 
 
 def make_url_countries(r: Release):
+    """TODO: Implement this function"""
     return make_url(r, prefix="all")
 
 
